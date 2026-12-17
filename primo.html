@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Número primo</title>
+</head>
+<body>
+  <h1>Verificador de número primo</h1>
+  <p>Digite um número no <code>prompt</code> e veja o resultado no console (F12 → aba <strong>Console</strong>) e no alerta.</p>
+
+  <script>
+    // Recebe o número do usuário
+    const numero = parseInt(prompt("Digite um número para verificar se é primo:"));
+
+    function ehPrimo(n) {
+      // Números menores que 2 (incluindo o 1) não são primos
+      if (n < 2) return false;
+
+      // O 2 é o único primo par
+      if (n === 2) return true;
+
+      // Os demais pares são divisíveis por 2
+      if (n % 2 === 0) return false;
+
+      // Testa apenas divisores ímpares até a raiz quadrada de n
+      for (let i = 3; i * i <= n; i += 2) {
+        if (n % i === 0) return false;
+      }
+
+      return true;
+    }
+
+    let mensagem;
+
+    if (isNaN(numero)) {
+      mensagem = "Por favor, digite um número inteiro válido.";
+    } else if (ehPrimo(numero)) {
+      mensagem = `${numero} é um número primo.`;
+    } else {
+      mensagem = `${numero} não é um número primo.`;
+    }
+
+    console.log(mensagem);
+    alert(mensagem);
+  </script>
+</body>
+</html>
